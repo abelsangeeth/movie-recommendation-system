@@ -1,0 +1,12 @@
+.venv/
+.tmp/
+__pycache__/
+*.pyc
+# .pkl files are tracked via Git LFS (see .gitattributes)
+.env
+.ipynb_checkpoints/
+node_modules/
+*.egg-info/
+dist/
+build/
+execution/artifacts/

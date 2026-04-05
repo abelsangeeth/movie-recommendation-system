@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: movie-recommender
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: PYTHON_ENV
+        value: production
+    healthCheckPath: /health
+    autoDeploy: true

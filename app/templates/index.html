@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsidian Kinetic | Movie Recommender</title>
+    <!-- Space Grotesk and Inter Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="void-background"></div>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Discover Your Next <span class="text-gradient">Favorite Film</span></h1>
+            <p class="hero-subtitle">Enter a movie title to explore our cinematic connections.</p>
+            
+            <form id="search-form" class="search-container">
+                <div class="input-group">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="movie-input" autocomplete="off" placeholder="Search a movie title (e.g. Inception)..." required>
+                </div>
+                
+                <div class="count-control">
+                    <label for="count-input">Recommendations: <span id="count-value">10</span></label>
+                    <input type="range" id="count-input" min="1" max="20" value="10">
+                </div>
+
+                <button type="submit" class="cta-button" id="search-btn">
+                    Find Similar Movies
+                    <span class="glow-effect"></span>
+                </button>
+            </form>
+
+            <div class="trending-chips">
+                <span class="chip" data-title="Inception">Inception</span>
+                <span class="chip" data-title="Interstellar">Interstellar</span>
+                <span class="chip" data-title="The Dark Knight">The Dark Knight</span>
+                <span class="chip" data-title="Avatar">Avatar</span>
+                <span class="chip" data-title="The Matrix">The Matrix</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="results-section hidden" id="results-section">
+        <div class="container">
+            <div class="results-header">
+                <h2>Results for "<span id="query-title" class="text-gradient"></span>"</h2>
+                <div class="summary-bar">Showing <span id="results-count">0</span> recommendations</div>
+            </div>
+            
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing cinematic connections...</p>
+            </div>
+
+            <div class="grid" id="recommendations-grid">
+                <!-- Movie cards will be dynamically injected here -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="status-footer">
+        <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span id="api-status">Connecting to service...</span>
+        </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

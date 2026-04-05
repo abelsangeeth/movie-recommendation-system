@@ -1,0 +1,11 @@
+.venv
+.tmp
+.git
+__pycache__
+*.pyc
+Instruction.md
+implementation_plan.md
+k8s/
+notebook/
+execution/
+directives/
